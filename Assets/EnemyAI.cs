@@ -16,10 +16,10 @@
         public WaveSpawner spawner;
 
         private Transform player;
-        private Rigidbody2D rb;
+        protected  Rigidbody2D rb;
         private float fireTimer = 0f;
         public float stunTime = 0.3f;
-        private bool isStunned = false;
+        protected  bool isStunned = false;
 
         public void Knockback(Vector2 force)
         {
@@ -50,7 +50,7 @@
         }
         }
 
-        void Start()
+        protected virtual void Start()
         {
             rb = GetComponent<Rigidbody2D>();
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -96,7 +96,7 @@
 
         
 
-        void RotateTowardsPlayer(Vector2 direction)
+        protected void RotateTowardsPlayer(Vector2 direction)
         {
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0f, 0f, angle);

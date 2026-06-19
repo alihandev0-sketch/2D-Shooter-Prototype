@@ -1,27 +1,45 @@
-using System.Threading;
 using UnityEngine;
 
-public class NewEmptyCSharpScript : MonoBehaviour
+public class EnemySpawner : MonoBehaviour
 {
+    [Header("Regular Enemy")]
     public GameObject enemyPrefab;
     public float spawnRate = 3f;
     public float spawnRadius = 5f;
+    private float enemyTimer;
 
-    private float timer;
+    [Header("Fast Enemy")]
+    public GameObject fastEnemy;
+    public float fastEnemySpawnRate = 5f;
+    public float fastEnemySpawnRadius = 5f;
+    private float fastEnemyTimer;
 
     void Update()
     {
-        timer += Time.deltaTime;
-
-        if(timer >= spawnRate)
+        enemyTimer += Time.deltaTime;
+        if (enemyTimer >= spawnRate)
         {
             SpawnEnemy();
-            timer = 0f;
+            enemyTimer = 0f;
         }
-        void SpawnEnemy()
+
+        fastEnemyTimer += Time.deltaTime;
+        if (fastEnemyTimer >= fastEnemySpawnRate)
         {
-            Vector2 randomPos = (Vector2)transform.position + Random.insideUnitCircle * spawnRadius;
-            Instantiate(enemyPrefab, randomPos, Quaternion.identity);
+            SpawnFastEnemy();
+            fastEnemyTimer = 0f;
         }
+    }
+
+    private void SpawnEnemy()
+    {
+        Vector2 randomPos = (Vector2)transform.position + Random.insideUnitCircle * spawnRadius;
+        Instantiate(enemyPrefab, randomPos, Quaternion.identity);
+    }
+
+    private void SpawnFastEnemy()
+    {
+        Vector2 randomPos = (Vector2)transform.position + Random.insideUnitCircle * fastEnemySpawnRadius;
+        Instantiate(fastEnemy, randomPos, Quaternion.identity);
     }
 }

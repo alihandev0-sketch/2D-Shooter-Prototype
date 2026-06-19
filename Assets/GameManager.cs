@@ -89,7 +89,7 @@ public class GameManager : MonoBehaviour
         if (player != null) 
         {
             player.maxHealth += 20; 
-            player.speed += 5;
+            player.speed += 15;
             player.normalSpeed += 5;
             player.meleeDamage += 5;
             Debug.Log($"Волна пройдена! Убийств: {killCount}. Характеристики увеличены. speed: {player.speed} damage: {player.meleeDamage} Hp: {player.maxHealth}");
